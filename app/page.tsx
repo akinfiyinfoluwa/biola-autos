@@ -1,4 +1,5 @@
 import { Hero } from "@/components";
+import UiverseCtaButton from "@/components/UiverseCtaButton";
 import Image from "next/image";
 import Link from "next/link";
 import { FiDollarSign, FiHeadphones, FiShield, FiCheckCircle } from "react-icons/fi";
@@ -30,7 +31,7 @@ const carCategories = [
     category: "sedan",
     headline: "Everyday, elevated",
     caption: "Refined comfort with a composed drive.",
-    image: "/images/image.png",
+    image: "/images/sedan.png",
   },
   {
     name: "CRV",
@@ -55,9 +56,9 @@ export default function Home() {
             key={label}
             aria-label={label}
             title={label}
-            className="flex h-24 items-center justify-center rounded-xl border border-white/10 bg-gradient-to-br from-zinc-900 to-black shadow-[0_12px_35px_rgba(245,158,11,0.08)] md:h-28"
+            className="flex h-24 items-center justify-center rounded-xl  bg-gradient-to-br from-zinc-900 to-black shadow-[0_12px_35px_rgba(245,158,11,0.08)] md:h-28"
           >
-            <Icon aria-hidden="true" className="text-red-400" size={34} />
+            <Icon aria-hidden="true" className="text-red-400" size={20} />
           </div>
         ))}
       </section>
@@ -80,7 +81,7 @@ export default function Home() {
             <Link
               key={category}
               href={`/view-all?category=${category}`}
-              className="group relative isolate flex min-h-[340px] overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-zinc-800 via-zinc-900 to-black"
+              className="group relative isolate flex min-h-[340px] overflow-hidden rounded-2xl  bg-gradient-to-br from-zinc-700 via-zinc-700 to-zinc-500"
             >
               <Image
                 src={image}
@@ -103,23 +104,57 @@ export default function Home() {
       </section>
 
       <section id="about" className="border-y border-white/10 bg-zinc-950">
-        <div className="mx-auto max-w-[1440px] px-5 py-16 md:px-16 md:py-24">
-          <p className="text-sm font-semibold uppercase tracking-[0.25em] text-red-400">
-            About Biola Autos
-          </p>
-          <h2 className="mt-3 max-w-3xl text-3xl font-bold md:text-5xl">
-            A better way to find your next car.
-          </h2>
-          <p className="mt-5 max-w-2xl text-base leading-7 text-slate-300 md:text-lg">
-            We make it easier to explore vehicles that fit your needs, compare
-            your options, and choose with confidence. From practical daily
-            drivers to standout performance cars, your next drive starts here.
-          </p>
+        <div className="mx-auto grid max-w-[1440px] items-center gap-10 px-5 py-16 md:grid-cols-[0.9fr_1.1fr] md:gap-14 md:px-16 md:py-24">
+          <div className="max-w-xl">
+            <p className="text-sm font-semibold uppercase tracking-[0.25em] text-red-400">
+              About Biola Autos
+            </p>
+            <h2 className="mt-3 text-3xl font-bold md:text-5xl">
+              Driven by a better car-buying experience.
+            </h2>
+            <p className="mt-5 text-sm leading-7 text-slate-300 md:text-base">
+              At Biola Autos, we believe finding your next car should feel
+              exciting, clear, and personal. Our team brings care and attention
+              to every step, helping you explore vehicles that fit your life.
+            </p>
+            <p className="mt-4 text-sm leading-7 text-slate-300 md:text-base">
+              From your first look to the moment you drive away, we are here to
+              make the journey smooth and the choice one you can feel good
+              about.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 grid-rows-[150px_150px] gap-3 sm:grid-rows-[190px_190px] md:gap-4">
+            <div className="relative row-span-2 overflow-hidden rounded-2xl bg-zinc-900">
+              <Image
+                src="/images/maincar.png"
+                alt="A featured performance car"
+                fill
+                sizes="(max-width: 768px) 50vw, 30vw"
+                className="object-contain p-3"
+              />
+            </div>
+            <div className="flex flex-col items-center justify-center rounded-2xl bg-zinc-800 px-3 text-center">
+              <span className="text-3xl font-bold text-red-400 md:text-5xl">10+</span>
+              <span className="mt-1 text-xs font-medium text-slate-200 md:text-sm">
+                Years of experience
+              </span>
+            </div>
+            <div className="relative overflow-hidden rounded-2xl bg-zinc-900">
+              <Image
+                src="/images/sedan.png"
+                alt="A luxury sedan from the Biola Autos collection"
+                fill
+                sizes="(max-width: 768px) 50vw, 25vw"
+                className="object-contain p-2"
+              />
+            </div>
+          </div>
         </div>
       </section>
 
       <section id="contact" className="mx-auto max-w-[1440px] px-5 py-16 md:px-16 md:py-24">
-        <div className="flex flex-col items-start justify-between gap-6 rounded-2xl border border-white/10 bg-gradient-to-r from-zinc-900 to-black p-7 md:flex-row md:items-center md:p-10">
+        <div className="flex flex-col items-start justify-between gap-6 rounded-2xl  bg-gradient-to-r from-zinc-700 to-zinc-800 p-7 md:flex-row md:items-center md:p-10">
           <div>
             <p className="text-sm font-semibold uppercase tracking-[0.25em] text-red-400">
               Contact
@@ -136,16 +171,11 @@ export default function Home() {
               .
             </p>
           </div>
-          <div className="flex flex-wrap gap-3">
-            <a
-              href="mailto:hello@gmail.com"
-              className="shrink-0 rounded-full bg-red-400 px-6 py-3 font-semibold text-black transition hover:bg-red-300"
-            >
-              Email us
-            </a>
+          <div className="flex flex-wrap gap-5">
+            <UiverseCtaButton href="mailto:hello@gmail.com" label="EMAIL US" />
             <Link
               href="/view-all"
-              className="shrink-0 rounded-full border border-white/20 px-6 py-3 font-semibold text-white transition hover:border-red-400 hover:text-red-400"
+              className="shrink-0  border border-white/20 px-3 py-4  text-white transition hover:border-red-400 hover:text-red-400"
             >
               Browse inventory
             </Link>

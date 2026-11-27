@@ -1,9 +1,8 @@
 import Image from "next/image";
-import Link from "next/link";
-import CustomButton from "./CustomButton";
+import UiverseCtaButton from "./UiverseCtaButton";
 
 const Hero = () => (
-  <section className="relative isolate flex min-h-[720px] items-center overflow-hidden bg-black md:min-h-[820px]">
+  <section className="relative isolate flex min-h-[600px] items-center overflow-hidden bg-black md:min-h-[800px] border border-white/10">
     <Image
       src="/images/maincar.png"
       alt=""
@@ -25,13 +24,9 @@ const Hero = () => (
         Explore a handpicked range of vehicles, from everyday comfort to
         unforgettable performance.
       </p>
-      <Link href="/view-all" className="mt-9 inline-flex">
-        <CustomButton
-          title="Explore cars"
-          type="button"
-          containerStyle="rounded-full bg-red-400 px-7 py-3 font-semibold text-black transition hover:bg-red-300"
-        />
-      </Link>
+      <div className="mt-9">
+        <UiverseCtaButton href="mailto:hello@gmail.com" label="MESSAGE US" compact />
+      </div>
     </div>
   </section>
 );

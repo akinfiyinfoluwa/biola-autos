@@ -32,7 +32,7 @@ const Footer = () => {
                 </div>
             </div>
             <div className='border-t dark:border-slate-800 p-4 md:p-12 flex items-center md:justify-between flex-col md:flex-row gap-2'>
-                <p className='text-sm text-gray-400'>&copy;2023 CarHub. All reserved</p>
+                <p className='text-sm text-gray-400'>&copy;2023 Logprod. All reserved</p>
                 <div className='flex items-center gap-2'>
                     <Link href={'/'} className='text-gray-400 text-sm'>Privacy & Policy</Link>
                     <Link href={'/'} className='text-gray-400 text-sm'>Terms & Condition</Link>
