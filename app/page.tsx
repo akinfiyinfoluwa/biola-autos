@@ -60,14 +60,14 @@ export default function Home() {
 
       <section
         aria-label="Dealership features"
-        className="mx-auto grid max-w-[1440px] grid-cols-2 gap-3 px-5 py-12 md:grid-cols-4 md:gap-5 md:px-16 md:py-16"
+        className="landing-section mx-auto grid max-w-[1440px] grid-cols-2 gap-3 px-5 py-12 md:grid-cols-4 md:gap-5 md:px-16 md:py-16"
       >
         {dealershipFeatures.map(({ label, icon }) => (
           <div
             key={label}
             aria-label={label}
             title={label}
-            className="flex h-24 items-center justify-center rounded-xl  bg-gradient-to-br from-zinc-900 to-black shadow-[0_12px_35px_rgba(245,158,11,0.08)] md:h-28"
+            className="feature-card flex h-24 items-center justify-center rounded-xl bg-gradient-to-br from-zinc-900 to-black shadow-[0_12px_35px_rgba(245,158,11,0.08)] md:h-28"
           >
             <Image
               src={icon}
@@ -81,9 +81,9 @@ export default function Home() {
         ))}
       </section>
 
-      <section id="categories" className="mx-auto max-w-[1440px] px-5 pb-16 md:px-16 md:pb-24">
+      <section id="categories" className="landing-section mx-auto max-w-[1440px] px-5 pb-16 md:px-16 md:pb-24">
         <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
-          <div>
+          <div className="section-heading">
             <p className="text-sm font-semibold uppercase tracking-[0.25em] text-red-400">
               Find your fit
             </p>
@@ -99,7 +99,7 @@ export default function Home() {
             <Link
               key={category}
               href={`/view-all?category=${category}`}
-              className="group relative isolate flex min-h-[340px] overflow-hidden rounded-2xl  bg-gradient-to-br from-zinc-700 via-zinc-700 to-zinc-500"
+              className="category-card group relative isolate flex min-h-[340px] overflow-hidden rounded-2xl bg-gradient-to-br from-zinc-700 via-zinc-700 to-zinc-500"
             >
               <Image
                 src={image}
@@ -121,9 +121,9 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="about" className="border-y border-white/10 bg-zinc-950">
+      <section id="about" className="landing-section border-y border-white/10 bg-zinc-950">
         <div className="mx-auto grid max-w-[1440px] items-center gap-10 px-5 py-16 md:grid-cols-[0.9fr_1.1fr] md:gap-14 md:px-16 md:py-24">
-          <div className="max-w-xl">
+          <div className="about-copy max-w-xl">
             <p className="text-sm font-semibold uppercase tracking-[0.25em] text-red-400">
               About Biola Autos
             </p>
@@ -142,8 +142,8 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="grid grid-cols-2 grid-rows-[150px_150px] gap-3 sm:grid-rows-[190px_190px] md:gap-4">
-            <div className="relative row-span-2 overflow-hidden rounded-2xl bg-zinc-900">
+          <div className="about-visuals grid grid-cols-2 grid-rows-[150px_150px] gap-3 sm:grid-rows-[190px_190px] md:gap-4">
+            <div className="about-image relative row-span-2 overflow-hidden rounded-2xl bg-zinc-900">
               <Image
                 src="/images/maincar.png"
                 alt="A featured performance car"
@@ -152,13 +152,13 @@ export default function Home() {
                 className="object-contain p-3"
               />
             </div>
-            <div className="flex flex-col items-center justify-center rounded-2xl bg-zinc-800 px-3 text-center">
+            <div className="experience-card flex flex-col items-center justify-center rounded-2xl bg-zinc-800 px-3 text-center">
               <span className="text-3xl font-bold text-red-400 md:text-5xl">10+</span>
               <span className="mt-1 text-xs font-medium text-slate-200 md:text-sm">
                 Years of experience
               </span>
             </div>
-            <div className="relative overflow-hidden rounded-2xl bg-zinc-900">
+            <div className="about-image relative overflow-hidden rounded-2xl bg-zinc-900">
               <Image
                 src="/images/sedan.png"
                 alt="A luxury sedan from the Biola Autos collection"
@@ -171,8 +171,8 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="contact" className="mx-auto max-w-[1440px] px-5 py-16 md:px-16 md:py-24">
-        <div className="flex flex-col items-start justify-between gap-6 rounded-2xl  bg-gradient-to-r from-zinc-700 to-zinc-800 p-7 md:flex-row md:items-center md:p-10">
+      <section id="contact" className="landing-section mx-auto max-w-[1440px] px-5 py-16 md:px-16 md:py-24">
+        <div className="contact-card flex flex-col items-start justify-between gap-6 rounded-2xl bg-gradient-to-r from-zinc-700 to-zinc-800 p-7 md:flex-row md:items-center md:p-10">
           <div>
             <p className="text-sm font-semibold uppercase tracking-[0.25em] text-red-400">
               Contact

@@ -41,3 +41,139 @@
     transform: translate3d(-10px, 10px, 0);
   }
 }
+
+.hero-image {
+  animation: hero-image-enter 1.4s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.hero-eyebrow,
+.hero-title,
+.hero-description,
+.hero-action {
+  animation: rise-in 0.75s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.hero-eyebrow {
+  animation-delay: 0.1s;
+}
+
+.hero-title {
+  animation-delay: 0.22s;
+}
+
+.hero-description {
+  animation-delay: 0.34s;
+}
+
+.hero-action {
+  animation-delay: 0.46s;
+}
+
+.feature-card,
+.category-card,
+.about-copy,
+.about-visuals,
+.contact-card {
+  animation: rise-in 0.7s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.feature-card:nth-child(2) {
+  animation-delay: 0.08s;
+}
+
+.feature-card:nth-child(3) {
+  animation-delay: 0.16s;
+}
+
+.feature-card:nth-child(4) {
+  animation-delay: 0.24s;
+}
+
+.category-card:nth-child(2) {
+  animation-delay: 0.08s;
+}
+
+.category-card:nth-child(3) {
+  animation-delay: 0.16s;
+}
+
+.category-card:nth-child(4) {
+  animation-delay: 0.24s;
+}
+
+.feature-card {
+  transition: transform 250ms ease, box-shadow 250ms ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 38px rgb(248 113 113 / 12%);
+}
+
+.category-card {
+  transition: transform 300ms ease, border-color 300ms ease, box-shadow 300ms ease;
+}
+
+.category-card:hover {
+  transform: translateY(-6px);
+  border-color: rgb(248 113 113 / 45%);
+  box-shadow: 0 18px 40px rgb(0 0 0 / 30%);
+}
+
+.about-image img {
+  transition: transform 500ms cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+.about-image:hover img {
+  transform: scale(1.05);
+}
+
+.experience-card {
+  transition: transform 250ms ease, background-color 250ms ease;
+}
+
+.experience-card:hover {
+  transform: translateY(-4px);
+  background-color: #27272a;
+}
+
+.contact-card {
+  transition: box-shadow 300ms ease;
+}
+
+.contact-card:hover {
+  box-shadow: 0 20px 50px rgb(0 0 0 / 25%);
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-image-enter {
+  from {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+  to {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
