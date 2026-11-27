@@ -2,13 +2,24 @@ import { Hero } from "@/components";
 import UiverseCtaButton from "@/components/UiverseCtaButton";
 import Image from "next/image";
 import Link from "next/link";
-import { FiDollarSign, FiHeadphones, FiShield, FiCheckCircle } from "react-icons/fi";
 
 const dealershipFeatures = [
-  { label: "Trusted vehicles", Icon: FiShield },
-  { label: "Clear pricing", Icon: FiDollarSign },
-  { label: "Quality checked", Icon: FiCheckCircle },
-  { label: "Helpful support", Icon: FiHeadphones },
+  {
+    label: "Trusted vehicles",
+    icon: "https://cdn-icons-png.flaticon.com/128/16178/16178046.png",
+  },
+  {
+    label: "Clear pricing",
+    icon: "https://cdn-icons-png.flaticon.com/128/16199/16199578.png",
+  },
+  {
+    label: "Quality checked",
+    icon: "https://cdn-icons-png.flaticon.com/128/16178/16178033.png",
+  },
+  {
+    label: "Helpful support",
+    icon: "https://cdn-icons-png.flaticon.com/128/16178/16178077.png",
+  },
 ];
 
 const carCategories = [
@@ -51,14 +62,21 @@ export default function Home() {
         aria-label="Dealership features"
         className="mx-auto grid max-w-[1440px] grid-cols-2 gap-3 px-5 py-12 md:grid-cols-4 md:gap-5 md:px-16 md:py-16"
       >
-        {dealershipFeatures.map(({ label, Icon }) => (
+        {dealershipFeatures.map(({ label, icon }) => (
           <div
             key={label}
             aria-label={label}
             title={label}
             className="flex h-24 items-center justify-center rounded-xl  bg-gradient-to-br from-zinc-900 to-black shadow-[0_12px_35px_rgba(245,158,11,0.08)] md:h-28"
           >
-            <Icon aria-hidden="true" className="text-red-400" size={20} />
+            <Image
+              src={icon}
+              alt={label}
+              width={64}
+              height={64}
+              unoptimized
+              className="h-12 w-12 object-contain md:h-16 md:w-16"
+            />
           </div>
         ))}
       </section>
