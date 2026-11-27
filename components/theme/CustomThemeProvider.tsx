@@ -13,7 +13,7 @@ const CustomThemeProvider = ({ children }: { children: ReactNode }) => {
         return <>{children}</>
     }
     return (
-        <ThemeProvider enableSystem={true} attribute="class">{children}</ThemeProvider>
+        <ThemeProvider forcedTheme="dark" enableSystem={false} attribute="class">{children}</ThemeProvider>
     )
 }
 

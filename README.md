@@ -1,6 +1,6 @@
-# Carsify
+# Biola Autos
 
-[Carsify](https://car-showcase-gamma-vert.vercel.app/) is an car showcase website where you can add to your favorite, add your own car to showcase and edit.
+[Biola Autos](https://car-showcase-gamma-vert.vercel.app/) is an car showcase website where you can add to your favorite, add your own car to showcase and edit.
 
 ![preview](/public/preview.png)
 

@@ -1,6 +1,7 @@
 import { footerLinks } from '@/constants';
 import Image from 'next/image';
 import Link from 'next/link';
+import badge from '@/app/badge.jpg';
 
 const Footer = () => {
     return (
@@ -8,10 +9,16 @@ const Footer = () => {
             <div className='flex flex-col items-center justify-between md:flex-row mt-16 border-t dark:border-slate-800 group group-hover:shadow-lg gap-2'>
                 <div className='flex flex-col items-start  md:flex-row md:justify-between py-12 px-4 md:p-12 w-full  md:items-start gap-4'>
                     <div>
-                        <Link href={'/'}>
-                            <span className='text-xl md:text-3xl text-indigo-700 font-bold dark:text-white'>Carsify</span>
+                        <Link href={'/'} aria-label='Biola Autos home' className='relative block h-16 w-36 overflow-hidden'>
+                            <Image
+                                src={badge}
+                                alt='Biola Autos'
+                                fill
+                                sizes='144px'
+                                className='object-cover'
+                            />
                         </Link>
-                        <p className='mt-4'>Carhub 2023 <br /> All Rights Reserved &copy;</p>
+                        <p className='mt-4'>Logprod 2023 <br /> All Rights Reserved &copy;</p>
                     </div>
                     <div className='flex  items-center justify-between flex-wrap md:justify-evenly w-full flex-1 gap-3'>
                         {footerLinks.map(({ title, links }, i) => (<div key={i} className='space-y-2 flex flex-col items-start gap-4 '>

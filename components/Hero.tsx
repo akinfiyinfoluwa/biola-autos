@@ -1,56 +1,39 @@
-"use client";
-import { CustomButton } from "@/components";
-import { useSession } from "next-auth/react";
-import { useTheme } from "next-themes";
 import Image from "next/image";
 import Link from "next/link";
+import CustomButton from "./CustomButton";
 
-const Hero = () => {
-  const { data: session } = useSession();
-  const { theme } = useTheme();
-  const isUser = session?.user;
-  return (
-    <section className="max-w-[1440px] mx-auto relative flex flex-col md:flex-row items-center bg-contain light dark:dark bg-no-repeat bg-bottom gradient-radial">
-      <div className="flex-1 p-4 md:p-16 pt-32 md:pt-28">
-        <h1 className="text-5xl md:text-7xl font-bold text-transparent bg-clip-text bg-gradient-radial from-[#456efd] to-[#00377b,#017cd0] text-blue-500 dark:text-white">
-          {isUser && (
-            <span
-              className={`text-lg ${
-                theme === "dark" ? "text-pink-600" : "text-indigo-600"
-              } truncate`}
-            >
-              Hey🙋‍♀️, {session.user?.name?.split(" ")[0]} <br />
-            </span>
-          )}
-          Find, book, rent a car quick and super easy!
-        </h1>
-
-        <p className="text-xl md:text-2xl md:mt-6 mt-4 mb-4 lg:mb-8 text-slat-600 dark:text-slate-400">
-          Streamline your car rental experience with our effortless booking
-          process.
-        </p>
-        <Link href={"#explore"}>
-          <CustomButton
-            title="Explore Cars"
-            type="button"
-            containerStyle="text-white bg-blue-500 dark:bg-pink-500"
-          />
-        </Link>
-      </div>
-
-      <div className="flex items-end lg:flex-[1.25] justify-end w-full h-[590px] lg:h-screen ">
-        <div className="w-full h-full relative">
-          <Image
-            src={"/images/main-car.png"}
-            alt="hero"
-            quality={100}
-            fill
-            className="absolute top-0 bottom-0 left-0 right-0 w-[80%] h-[590px] lg:h-full lg:w-full object-contain md:scale-125 animate-car"
-          />
-        </div>
-      </div>
-    </section>
-  );
-};
+const Hero = () => (
+  <section className="relative isolate flex min-h-[720px] items-center overflow-hidden bg-black md:min-h-[820px]">
+    <Image
+      src="/images/maincar.png"
+      alt=""
+      fill
+      priority
+      sizes="100vw"
+      className="object-cover object-center opacity-50 md:object-contain md:object-right"
+    />
+    <div className="absolute inset-0 -z-0 bg-gradient-to-r from-black via-black/80 to-black/35" />
+    <div className="absolute inset-0 -z-0 bg-gradient-to-t from-black via-transparent to-black/20" />
+    <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 pb-12 pt-32 md:px-16">
+      <p className="mb-5 text-sm font-semibold uppercase tracking-[0.3em] text-red-400">
+        Biola Autos
+      </p>
+      <h1 className="max-w-3xl text-5xl font-bold leading-tight text-white md:text-7xl">
+        Find the car that moves you.
+      </h1>
+      <p className="mt-6 max-w-xl text-lg text-slate-300 md:text-xl">
+        Explore a handpicked range of vehicles, from everyday comfort to
+        unforgettable performance.
+      </p>
+      <Link href="/view-all" className="mt-9 inline-flex">
+        <CustomButton
+          title="Explore cars"
+          type="button"
+          containerStyle="rounded-full bg-red-400 px-7 py-3 font-semibold text-black transition hover:bg-red-300"
+        />
+      </Link>
+    </div>
+  </section>
+);
 
 export default Hero;
